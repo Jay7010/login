@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Custom Cursor - AskJobs.ai</title>
+
+<!-- Tailwind for testing UI (optional — you can remove if you want) -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  /* Remove default cursor */
+  body, button, a {
+    cursor: none !important;
+  }
+
+  /* Custom Cursor Dot */
+  #cursor-dot {
+    width: 10px;
+    height: 10px;
+    background: linear-gradient(160deg, #C02C2A, #730F11);
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+  }
+
+  /* Custom Cursor Ring */
+  #cursor-ring {
+    width: 28px;
+    height: 28px;
+    border: 2px solid rgba(192, 44, 42, 0.6);
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: width .15s, height .15s, border-color .15s ease-out;
+  }
+
+  /* Hover Effects */
+  button:hover ~ #cursor-ring,
+  a:hover ~ #cursor-ring {
+    width: 50px;
+    height: 50px;
+    border-color: #C02C2A;
+  }
+</style>
+
+</head>
+
+<body class="bg-white">
+
+<!-- Custom Cursor Elements -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- Sample UI to test hover -->
+<div class="min-h-screen grid place-items-center">
+  <button class="px-6 py-3 bg-[#C02C2A] text-white rounded-lg shadow-lg">Start My Job Hunt</button>
+</div>
+
+<script>
+  const dot = document.getElementById("cursor-dot");
+  const ring = document.getElementById("cursor-ring");
+
+  document.addEventListener("mousemove", (e) => {
+    const x = e.clientX;
+    const y = e.clientY;
+
+    dot.style.transform = `translate(${x}px, ${y}px)`;
+    ring.style.transform = `translate(${x}px, ${y}px)`;
+  });
+
+  document.addEventListener("click", () => {
+    ring.style.transform += " scale(1.4)";
+    setTimeout(() => {
+      ring.style.transform = ring.style.transform.replace(" scale(1.4)", "");
+    }, 150);
+  });
+</script>
+
+</body>
+</html>
